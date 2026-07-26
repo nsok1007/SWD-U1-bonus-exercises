@@ -1,0 +1,17 @@
+[
+    {
+        "artist-name": "BTS",
+        "albums": ["Wings", "Be", "Proof", "Love Yourself: Her", "The Most Beautiful Moments of Life: Young Forever"],
+        "favorite-songs": ["Spring Day", "Butterfly", "Magic Shop", "Jemais Vu", "Go Go", "Mic Drop", "Tear", "Come Over"]
+    },
+    {
+        "artist-name": "Taylor Swift",
+        "albums": ["1984", "Fearless", "Speak Now", "Red", "Folklore", "Evermore"],
+        "favorite-songs": ["Last Kiss", "That's When", "Castles Crumbling ft. Hayley Williams", "Love Story", "Fifteen"]
+    },
+    {
+        "artist-name": "Griff",
+        "albums": ["One Foot in Front of the Other", "Vertigo"],
+        "favorite-songs": ["Vertigo", "Shade of Yellow", "Earl Grey Tea", "19th Hour", "Into the Walls"]
+    }
+]
