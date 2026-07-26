@@ -1,30 +1,51 @@
 /** IMPORTS **/
 
-// DEMO #5A: Import speech data
+import { allData } from './data/speeches.js';
 
 /** OBJECTS REPRESENTING HTML ELEMENTS ON PAGE **/
 
-// DEMO #4A: Create JS object for page title in <head>
-
-// DEMO #6B: Create JS object for <select> element
-
-// DEMO #4B: Create JS objects for 5 elements in <main>
+const pageTitle = document.querySelector('title'); //query based on element for <header> (so selective no ID needed) 
+const speechSelection = document.getElementById('speech-selection');
+const title = document.getElementById('title');
+const speaker = document.getElementById('speaker');
+const date = document.getElementById('date');
+const speechBox = document.getElementById('speech-box');
+const speechText = document.getElementById('speech-text');
 
 /** INITIAL RENDERING OF PAGE **/
 
-// DEMO #6C: Add options to select dynamically using data for all speeches
+allData.forEach(speech => { //for each speech do the following below...
+    const option = document.createElement('option');
+    option.id = speech.id; 
+    option.value = speech.id;
+    option.textContent = `"${speech.title}" by ${speech.speaker}`;
+    speechSelection.appendChild(option);
+});
 
-// DEMO #5B: Create variable to store first speech in imported data
+let currentSpeechData = allData[0]; //variable to store first speech in imported data
 
-// DEMO #5D: Call render function and pass in current speech
+renderPage(currentSpeechData); //render function and pass in current speech
 
 /** EVENT LISTENERS **/
-
-// DEMO #6D: Put an event listener on the <select> that re-renders the page when user selects a different speech
+speechSelection.addEventListener(`change`,() => {
+    console.log(`Selected speech id: ${speechSelection.value}`); //would delete if prof. clean code
+    currentSpeechData = allData.find(speech => speech.id == speechSelection.value); //updates global rendering
+    renderPage(currentSpeechData);
+});
 
 /** TASK FUNCTIONS **/
 
-// DEMO #5C: Define a function that accepts a speech object and takes care of the following:
-// Set the <title> in the <head>
-// Set background image of the <body>
-// Set the content for all four elements in <main> using the imported data
+function renderPage(speechData) {
+
+    pageTitle.textContent = `${speechData.title} | ${speechData.speaker}`; //styles tab
+
+    //STYLES THE BACKGROUND
+    document.body.style.background = `black url(${speechData.imagePath}) no-repeat center top fixed`;
+    document.body.style.backgroundSize = '120%'; //must manually set
+
+    //SETS THE CONTENT FOR ALL FOUR ELEMENTS IN MAIN USING IMPORTED DATA
+     title.textContent = speechData.title; 
+     speaker.textContent = speechData.speaker; 
+     date.textContent = speechData.date;
+     speechText.textContent = speechData.text;
+}

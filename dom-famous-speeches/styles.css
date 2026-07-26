@@ -58,7 +58,7 @@ label {
 select {
 	background-color: black;
 	color: ghostwhite;
-	font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+	font-size: clamp(0.9rem, 1.8vw, 1.25rem); /*clamp helps with creating limits for sizing in responsive design*/
 	font-family: 'Courier New', Courier, monospace;
 	width: 100%;
 	padding: 4px;
